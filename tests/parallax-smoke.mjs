@@ -59,8 +59,10 @@ function differentMotion(before, after, description) {
 
 async function coverage(page, stageSelector = '.parallax-stage', layerSelector = '.landscape-layer') {
   const result = await page.evaluate(({ stageSelector, layerSelector }) => {
-    const scene = document.querySelector(stageSelector).getBoundingClientRect();
+    const stage = document.querySelector(stageSelector);
+    const scene = stage.getBoundingClientRect();
     return { width: innerWidth, scrollWidth: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth),
+      background: getComputedStyle(stage).backgroundColor,
       scene: { left: scene.left, top: scene.top, right: scene.right, bottom: scene.bottom },
       layers: [...document.querySelectorAll(layerSelector)].map((layer) => {
         const rect = layer.getBoundingClientRect();
@@ -69,10 +71,19 @@ async function coverage(page, stageSelector = '.parallax-stage', layerSelector =
           loaded: image.complete && image.naturalWidth > 0 };
       }) };
   }, { stageSelector, layerSelector });
+  assert.equal(result.background, 'rgb(0, 0, 0)', 'Both parallax scenes should have a black background.');
   assert.ok(result.scrollWidth <= result.width + 1, `Horizontal overflow: ${JSON.stringify(result)}`);
   assert.ok(result.layers.every((layer) => layer.loaded && layer.left <= result.scene.left + 1
     && layer.right >= result.scene.right - 1 && layer.top <= result.scene.top + 1
     && layer.bottom >= result.scene.bottom - 1), `Landscape exposes an uncovered edge: ${JSON.stringify(result)}`);
+}
+
+async function checkArtwork(page, stageSelector) {
+  const picture = page.locator(`${stageSelector} picture img`);
+  await picture.evaluate((img) => img.decode());
+  const { width, height } = page.viewportSize();
+  const source = await picture.evaluate((img) => img.currentSrc);
+  assert.equal(source.endsWith('-portrait.png'), width <= height, `Unexpected artwork for ${width}×${height}: ${source}`);
 }
 
 async function scrollScene(page, sectionSelector, stageSelector, progress = 0) {
@@ -125,6 +136,7 @@ try {
     return rect.top > innerHeight * 0.7 && rect.bottom <= innerHeight;
   }), 'The descent cue should be readable at the bottom of the first screen.');
   await coverage(page);
+  await checkArtwork(page, '.parallax-stage');
   await capture(page, 'desktop-home');
 
   stage = 'fine pointer parallax';
@@ -158,6 +170,7 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll('.underground-layer img, .soil-bridge img')]
     .every((image) => image.complete && image.naturalWidth > 0));
   await coverage(page, '.underground-stage', '.underground-layer');
+  await checkArtwork(page, '.underground-stage');
   await capture(page, 'underground-entry');
   await scrollScene(page, '.surface-section', '.parallax-stage');
   await cue.focus();
@@ -201,6 +214,7 @@ try {
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await scrollScene(page, '.surface-section', '.parallax-stage');
+    await checkArtwork(page, '.parallax-stage');
     await coverage(page);
     if (width === 390) await capture(page, 'mobile-home');
     await scrollScene(page, '.surface-section', '.parallax-stage', 1);
@@ -214,6 +228,7 @@ try {
       await capture(page, 'mobile-halfway-descent');
     }
     await scrollScene(page, '#podziemia', '.underground-stage');
+    await checkArtwork(page, '.underground-stage');
     await coverage(page, '.underground-stage', '.underground-layer');
     if (width === 390) await capture(page, 'mobile-underground-entry');
     await scrollScene(page, '#podziemia', '.underground-stage', 1);

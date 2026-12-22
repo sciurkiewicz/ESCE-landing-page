@@ -12,19 +12,23 @@ export function renderHome(main: HTMLElement, name: string): void {
   document.body.classList.add('home-page');
   main.classList.add('home-hero');
   main.innerHTML = `<div class="surface-section"><div class="parallax-stage">
-    <div class="landscape-layer landscape-layer--distant" data-depth="0.08" aria-hidden="true"><img src="/landscape/distant.png" alt="" fetchpriority="high" decoding="async" draggable="false"></div>
-    <div class="landscape-layer landscape-layer--forest" data-depth="0.28" aria-hidden="true"><img src="/landscape/forest.png" alt="" decoding="async" draggable="false"></div>
-    <div class="landscape-layer landscape-layer--foreground" data-depth="0.52" aria-hidden="true"><img src="/landscape/foreground.png" alt="" decoding="async" draggable="false"></div>
-    <div class="landscape-grade" aria-hidden="true"></div>
+    <div class="landscape-layer landscape-layer--sky" data-depth="0.08" aria-hidden="true"><img src="/landscape/ink-sky.png" alt="" decoding="async" draggable="false"></div>
+    <picture class="landscape-layer landscape-layer--ridges" data-depth="0.18" aria-hidden="true">
+      <source media="(max-aspect-ratio: 1/1)" srcset="/landscape/ink-ridges-portrait.png">
+      <img src="/landscape/ink-ridges.png" alt="" fetchpriority="high" decoding="async" draggable="false">
+    </picture>
+    <div class="landscape-layer landscape-layer--pines" data-depth="0.52" aria-hidden="true"><img src="/landscape/ink-pines.png" alt="" decoding="async" draggable="false"></div>
     <div class="home-title-position"><h1 class="home-title"></h1></div>
     <a class="descent-cue" href="#podziemia">Zejdź głębiej<span class="descent-chevron" aria-hidden="true"></span></a>
   </div></div>
   <section id="podziemia" class="underground-section" aria-labelledby="underground-heading">
-    <div class="soil-bridge" aria-hidden="true"><img src="/landscape/soil.png" alt="" loading="lazy" decoding="async" draggable="false"></div>
+    <div class="soil-bridge" aria-hidden="true"><img src="/landscape/ink-roots.png" alt="" loading="lazy" decoding="async" draggable="false"></div>
     <div class="underground-stage">
-      <div class="underground-layer underground-layer--distant" data-depth="0.10" aria-hidden="true"><img src="/landscape/underground.png" alt="" loading="lazy" decoding="async" draggable="false"></div>
-      <div class="underground-layer underground-layer--foreground" data-depth="0.44" aria-hidden="true"><img src="/landscape/cave-foreground.png" alt="" loading="lazy" decoding="async" draggable="false"></div>
-      <div class="underground-grade" aria-hidden="true"></div>
+      <picture class="underground-layer underground-layer--distant" data-depth="0.10" aria-hidden="true">
+        <source media="(max-aspect-ratio: 1/1)" srcset="/landscape/ink-cavern-portrait.png">
+        <img src="/landscape/ink-cavern.png" alt="" loading="lazy" decoding="async" draggable="false">
+      </picture>
+      <div class="underground-layer underground-layer--foreground" data-depth="0.44" aria-hidden="true"><img src="/landscape/ink-rocks.png" alt="" loading="lazy" decoding="async" draggable="false"></div>
       <div class="underground-copy"><h2 id="underground-heading">Pod powierzchnią</h2><p>Pomysły. Prototypy. Nowe światy.</p><a href="/projects">Zobacz projekty</a></div>
     </div>
   </section>`;

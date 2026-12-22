@@ -2,7 +2,7 @@
 
 Strona kanału z czarnym tłem, prostym menu i panelem CMS chronionym hasłem. Frontend: TypeScript i Vite; backend: Node.js i SQLite.
 
-- `/` — leśny krajobraz z białym napisem ESCE i paralaksą warstw podczas przewijania i ruchu kursora. Dolny odnośnik „Zejdź głębiej” prowadzi przez ziemię i korzenie do podziemnej sceny „Pod powierzchnią” z odnośnikiem do projektów. Przy preferencji ograniczonego ruchu obie sceny pozostają nieruchome i dostępne przez przewijanie. Grafiki wygenerowano AI; [opis warstw i prompty](./public/landscape/README.md).
+- `/` — czarno-biała rycina na czarnym tle z białym napisem ESCE. Niebo, góry i drzewa przesuwają się w różnym tempie podczas przewijania i ruchu kursora. Odnośnik „Zejdź głębiej” prowadzi przez korzenie do jaskini i sekcji „Pod powierzchnią” z odnośnikiem do projektów. Na ekranach pionowych góry i jaskinia mają osobne kadry. Przy preferencji ograniczonego ruchu obie sceny pozostają nieruchome i dostępne przez przewijanie. Grafiki wygenerowano za pomocą AI. [Opis warstw i prompty](./public/landscape/ink-prompts.md).
 - `/about` — opis autora w Markdown.
 - `/videos` — filmy z YouTube i materiały dodane ręcznie.
 - `/projects` oraz `/tools` — wyśrodkowane galerie po trzy kolumny; przed dodaniem treści pokazują po sześć placeholderów. Na mniejszych ekranach mają mniej kolumn.

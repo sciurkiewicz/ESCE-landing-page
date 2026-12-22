@@ -1,5 +1,9 @@
 # Krajobraz ekranu tytułowego
 
+Strona używa [czarno-białych rycin i ich wariantów na ekran pionowy](./ink-prompts.md). Nazwy aktualnych plików zaczynają się od `ink-`.
+
+## Wcześniejsza wersja kolorowa
+
 Oryginalne warstwy wygenerowane wbudowanym narzędziem image_gen (umiejętność imagegen).
 
 - [distant.png](./distant.png): nieprzezroczyste niebo i dalekie góry.
